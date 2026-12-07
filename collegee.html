@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Event Management</title>
+
+  <style>
+    /* Universal selector and border-box sizing */
+    * {
+      box-sizing: border-box;
+    }
+
+    /* Type, class, and ID selectors */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #243047;
+      background: #f4f7fc;
+      line-height: 1.6;
+    }
+
+    #main-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 12px 5%;
+      color: white;
+      background: #173b70;
+    }
+
+    .site-name {
+      display: inline-block;
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    nav {
+      float: right;
+    }
+
+    nav a {
+      display: inline-block;
+      margin: 5px 8px;
+      color: white;
+      text-decoration: none;
+    }
+
+    /* Pseudo-class */
+    nav a:hover {
+      color: #ffd166;
+    }
+
+    /* Hero uses a linear gradient */
+    .hero {
+      padding: 70px 8%;
+      color: white;
+      text-align: center;
+      background: linear-gradient(120deg, #173b70, #557bd9, #55b9bc);
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 2.6rem;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 22px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 6px;
+      color: #173b70;
+      background: #ffd166;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    main {
+      width: 90%;
+      max-width: 1100px;
+      margin: 30px auto;
+    }
+
+    section {
+      margin: 28px 0;
+      padding: 24px;
+      border-radius: 10px;
+      background: white;
+      box-shadow: 0 3px 12px #173b7015;
+    }
+
+    h2 {
+      color: #173b70;
+    }
+
+    /* Gradient background using a radial gradient */
+    .notice {
+      padding: 18px;
+      border-radius: 8px;
+      background: radial-gradient(circle, #fff5cf, #ffe29a);
+    }
+
+    /* Grid: repeat(), fr, gap, minmax(), auto-fit */
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .event-card {
+      position: relative;
+      min-height: 210px;
+      padding: 18px;
+      overflow: auto;
+      border: 1px solid #dce4f1;
+      border-radius: 8px;
+      background: #fbfcff;
+    }
+
+    /* Absolute positioning relative to .event-card */
+    .event-date {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 8px;
+      border-radius: 12px;
+      color: white;
+      background: #e76f51;
+      font-size: 0.8rem;
+    }
+
+    .event-card h3 {
+      padding-right: 70px;
+      color: #173b70;
+    }
+
+    /* Adjacent sibling combinator */
+    h3 + p {
+      color: #58657a;
+    }
+
+    /* Flexbox example */
+    .club-list {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .club {
+      flex: 1 1 160px;
+      padding: 14px;
+      border-radius: 6px;
+      background: #eaf0ff;
+      text-align: center;
+    }
+
+    .club.special {
+      order: -1;
+      align-self: flex-start;
+    }
+
+    /* Descendant combinator */
+    .event-card a {
+      color: #315ac5;
+      font-weight: bold;
+    }
+
+    /* Child combinator */
+    .event-grid > article {
+      /* Applies only to article elements directly inside .event-grid */
+    }
+
+    /* General sibling combinator */
+    h2 ~ .notice {
+      border-left: 4px solid #e9a900;
+    }
+
+    /* Attribute selectors */
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      margin: 6px 0 14px;
+      padding: 10px;
+      border: 1px solid #bec9d9;
+      border-radius: 5px;
+      font: inherit;
+    }
+
+    input[required] {
+      border-left: 4px solid #315ac5;
+    }
+
+    input[type="email"]:focus {
+      outline: 2px solid #557bd9;
+    }
+
+    button[type="submit"] {
+      padding: 11px 18px;
+      border: 0;
+      border-radius: 5px;
+      color: white;
+      background: #173b70;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button[type="submit"]:hover {
+      background: #315ac5;
+    }
+
+    /* ID selector */
+    #registration {
+      background: #fdfefe;
+    }
+
+    /* Grid named areas */
+    .page-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-areas: "content sidebar";
+      gap: 18px;
+    }
+
+    .layout-content {
+      grid-area: content;
+    }
+
+    .layout-sidebar {
+      grid-area: sidebar;
+    }
+
+    /* Pseudo-element */
+    .required-note::before {
+      content: "Tip: ";
+      color: #e76f51;
+      font-weight: bold;
+    }
+
+    footer {
+      padding: 22px;
+      color: white;
+      background: #173b70;
+      text-align: center;
+    }
+
+    /* Media query: conditions combined with and */
+    @media screen and (min-width: 600px) and (max-width: 900px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      main {
+        width: 94%;
+      }
+    }
+
+    /* Responsive layout for smaller screens */
+    @media screen and (max-width: 650px) {
+      #main-header {
+        text-align: center;
+      }
+
+      nav {
+        float: none;
+        margin-top: 8px;
+      }
+
+      .page-layout {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "content"
+          "sidebar";
+      }
+
+      .hero {
+        padding: 48px 6%;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .club-list {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .club.special {
+        align-self: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="main-header">
+    <p class="site-name">Campus Events</p>
+
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#events">Events</a>
+      <a href="#clubs">Clubs</a>
+      <a href="#registration">Register</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <h1>Welcome to Campus Events</h1>
+      <p>
+        Find college activities, meet other students, and register for events
+        happening on campus.
+      </p>
+      <a class="button" href="#events">Explore Events</a>
+    </section>
+
+    <section id="events">
+      <h2>Upcoming Events</h2>
+
+      <div class="page-layout">
+        <div class="layout-content">
+          <div class="event-grid">
+            <article class="event-card">
+              <span class="event-date">12 Aug</span>
+              <h3>Freshers Welcome</h3>
+              <p>Meet students, teachers, and campus clubs at the welcome event.</p>
+              <p>Time: 10:00 AM · Venue: College Auditorium</p>
+              <a href="#registration">Register for this event</a>
+            </article>
+
+            <article class="event-card">
+              <span class="event-date">18 Aug</span>
+              <h3>Web Design Workshop</h3>
+              <p>Learn basic HTML and CSS and create a simple webpage.</p>
+              <p>Time: 2:00 PM · Venue: Computer Lab</p>
+              <a href="#registration">Register for this event</a>
+            </article>
+
+            <article class="event-card">
+              <span class="event-date">25 Aug</span>
+              <h3>Music and Talent Day</h3>
+              <p>Enjoy student performances, music, and creative activities.</p>
+              <p>Time: 4:00 PM · Venue: Main Ground</p>
+              <a href="#registration">Register for this event</a>
+            </article>
+          </div>
+        </div>
+
+        <aside class="layout-sidebar">
+          <h3>Event Notice</h3>
+          <div class="notice">
+            Registration is open to current students. Check the event details
+            before signing up.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="clubs">
+      <h2>Student Clubs</h2>
+      <div class="club-list">
+        <div class="club">Coding Club</div>
+        <div class="club">Music Club</div>
+        <div class="club special">Art Club</div>
+        <div class="club">Sports Club</div>
+      </div>
+    </section>
+
+    <section id="registration">
+      <h2>Online Event Registration</h2>
+      <p class="required-note">Fields marked required must be completed.</p>
+
+      <form action="#" method="get">
+        <label for="student-name">Full name</label>
+        <input
+          type="text"
+          id="student-name"
+          name="student-name"
+          placeholder="Enter your name"
+          required
+        >
+
+        <label for="student-email">Email address</label>
+        <input
+          type="email"
+          id="student-email"
+          name="student-email"
+          placeholder="student@example.com"
+          required
+        >
+
+        <label for="event-date">Choose event date</label>
+        <input
+          type="date"
+          id="event-date"
+          name="event-date"
+          required
+        >
+
+        <label for="attendees">Number of attendees</label>
+        <input
+          type="number"
+          id="attendees"
+          name="attendees"
+          min="1"
+          max="5"
+          value="1"
+        >
+
+        <label for="event-choice">Select an event</label>
+        <select id="event-choice" name="event-choice">
+          <option>Freshers Welcome</option>
+          <option>Web Design Workshop</option>
+          <option>Music and Talent Day</option>
+        </select>
+
+        <label for="message">Additional message</label>
+        <textarea
+          id="message"
+          name="message"
+          rows="4"
+          placeholder="Write a message (optional)"
+        ></textarea>
+
+        <button type="submit">Submit Registration</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Event Media</h2>
+
+      <h3>Campus Event Video</h3>
+      <video width="100%" controls>
+        <source src="campus-event.mp4" type="video/mp4">
+        Your browser does not support the video element.
+      </video>
+
+      <h3>Campus Announcement</h3>
+      <audio controls>
+        <source src="announcement.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Campus Events · College Student Activities</p>
+  </footer>
+</body>
+</html>
